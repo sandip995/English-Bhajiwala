@@ -3,60 +3,117 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>English Bhajiwala | Fresh Vegetables. Fresh Vibes.</title>
+<title>English Bhajiwala</title>
 <style>
-:root{--bg:#071b13;--card:#10291e;--green:#b6f36b;--muted:#b7c9bd}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#17452e 0,#071b13 55%);color:#f5fff7;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-header{padding:28px 20px 12px;text-align:center}h1{font-size:clamp(2.2rem,8vw,4.5rem);margin:0;color:var(--green);letter-spacing:-2px}header p{color:var(--muted);margin:8px 0}
-main{max-width:900px;margin:auto;padding:18px}.hero,.player,.station{background:rgba(16,41,30,.92);border:1px solid #315b43;border-radius:22px;padding:22px;margin:14px 0;box-shadow:0 12px 35px #0004}
-.hero{text-align:center}.hero strong{color:var(--green)}.stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.station{margin:0;cursor:pointer;transition:.2s}.station:hover,.station.active{border-color:var(--green);transform:translateY(-2px)}.station h3{margin:0 0 7px}.station p{margin:0;color:var(--muted);font-size:.92rem}
-label{display:block;color:var(--muted);margin:14px 0 6px}input{width:100%;padding:13px;border-radius:12px;border:1px solid #52735d;background:#071b13;color:white;font-size:1rem}
-button{border:0;border-radius:999px;padding:12px 18px;margin:7px 5px 0 0;background:var(--green);color:#102016;font-weight:700;font-size:1rem;cursor:pointer}button.secondary{background:#294a37;color:#fff}button:active{transform:scale(.97)}
-#status{color:var(--muted);min-height:24px;margin-top:12px}.signature{text-align:right;color:#a8c4b1;font-size:.85rem;padding:20px 4px}
-#player{width:100%;height:1px;overflow:hidden}
+*{box-sizing:border-box}
+body{margin:0;background:#10251b;color:#fff;font-family:Arial,sans-serif;text-align:center}
+header{padding:30px 15px;background:#173d2b}
+h1{font-size:32px;margin:5px;color:#b7ef9b}
+header p{color:#ddd}
+.container{max-width:650px;margin:auto;padding:20px}
+.station{background:#204632;margin:12px 0;padding:18px;border-radius:15px}
+.station button{background:#b7ef9b;color:#173d2b;border:0;padding:12px 18px;border-radius:9px;font-weight:bold}
+.station h3{margin:5px 0 12px}
+input{width:100%;padding:12px;border-radius:8px;border:0;margin:8px 0}
+.controls button{margin:5px;padding:12px 16px;border:0;border-radius:8px;background:#b7ef9b;font-weight:bold}
+#player{width:100%;margin-top:20px;min-height:200px}
+footer{padding:25px;color:#b7ef9b}
 </style>
 </head>
 <body>
-<header><h1>🥦 ENGLISH BHAJIWALA</h1><p>Fresh Vegetables. Fresh Vibes.</p></header>
-<main>
-<section class="hero"><strong>YOUR FRESH MUSIC CORNER</strong><p>Pick a vibe, add a YouTube playlist, and let the music roll.</p></section>
-<section class="stations" id="stations">
-<div class="station active" data-name="Lettuce Beats"><h3>🥬 Lettuce Beats</h3><p>Fresh Bollywood & trending hits</p></div>
-<div class="station" data-name="Broccoli Beats"><h3>🥦 Broccoli Beats</h3><p>Punjabi and high-energy party</p></div>
-<div class="station" data-name="Iceberg Chill"><h3>🧊 Iceberg Chill</h3><p>Romantic and soothing Hindi</p></div>
-<div class="station" data-name="Bell Pepper Party"><h3>🌶️ Bell Pepper Party</h3><p>Bollywood dance and party</p></div>
-<div class="station" data-name="Red Cabbage Retro"><h3>🥬 Red Cabbage Retro</h3><p>90s and 2000s Bollywood</p></div>
-<div class="station" data-name="Road Trip"><h3>🚗 Road Trip</h3><p>Punjabi and Hindi driving songs</p></div>
-</section>
-<section class="player">
-<h2 id="current">Now selected: Lettuce Beats</h2>
-<label for="playlist">Paste a YouTube playlist URL for this station</label>
-<input id="playlist" type="url" placeholder="https://www.youtube.com/playlist?list=...">
-<button id="save">Save playlist</button>
-<div>
-<button id="play">▶ Play / Resume</button><button class="secondary" id="pause">Ⅱ Pause</button><button class="secondary" id="prev">⏮ Previous</button><button class="secondary" id="next">Next ⏭</button><button class="secondary" id="stop">■ Stop</button>
-</div><div id="status">Choose a station and add its YouTube playlist to get started.</div>
+<header>
+<h1>🥦 ENGLISH BHAJIWALA 🎵</h1>
+<p>Fresh Vegetables. Fresh Vibes.</p>
+</header>
+
+<div class="container">
+<h2>Choose Your Music Station 🎧</h2>
+
+<div id="stations"></div>
+
+<h2 id="now">Now Playing: Nothing yet</h2>
+
 <div id="player"></div>
-</section>
-<div class="signature">Made with love by Sandip ❤️</div>
-</main>
+
+<div class="controls">
+<button onclick="play()">▶ Play</button>
+<button onclick="pause()">⏸ Pause</button>
+<button onclick="previous()">⏮ Previous</button>
+<button onclick="next()">⏭ Next</button>
+<button onclick="stop()">⏹ Stop</button>
+</div>
+</div>
+
+<footer>Made with love by Sandip ❤️</footer>
+
 <script>
-let selected='Lettuce Beats', player=null, ready=false;
-const stations=[...document.querySelectorAll('.station')];
-function playlistId(url){try{const u=new URL(url);return u.searchParams.get('list')}catch(e){return null}}
-function loadSaved(){document.getElementById('playlist').value=localStorage.getItem('eb_'+selected)||''}
-stations.forEach(el=>el.addEventListener('click',()=>{stations.forEach(x=>x.classList.remove('active'));el.classList.add('active');selected=el.dataset.name;document.getElementById('current').textContent='Now selected: '+selected;loadSaved();document.getElementById('status').textContent='Selected '+selected+'. Save its playlist, then press Play.'}));
-document.getElementById('save').onclick=()=>{const id=playlistId(document.getElementById('playlist').value.trim());if(!id){status('Please paste a valid YouTube playlist URL containing a playlist ID.');return}localStorage.setItem('eb_'+selected,document.getElementById('playlist').value.trim());if(ready)player.loadPlaylist({list:id,listType:'playlist',index:0});status('Playlist saved for '+selected+'. Press Play / Resume.');};
-function status(t){document.getElementById('status').textContent=t}
-function getId(){return playlistId(localStorage.getItem('eb_'+selected)||'')}
-document.getElementById('play').onclick=()=>{const id=getId();if(!id){status('Add and save a YouTube playlist for this station first.');return}if(!ready){status('Loading music player… tap Play again in a moment.');return}if(player.getPlayerState()===1){player.playVideo()}else if(player.getPlaylist()?.length){player.playVideo()}else{player.loadPlaylist({list:id,listType:'playlist',index:0});player.playVideo()}};
-document.getElementById('pause').onclick=()=>{if(ready)player.pauseVideo()};
-document.getElementById('prev').onclick=()=>{if(ready)player.previousVideo()};
-document.getElementById('next').onclick=()=>{if(ready)player.nextVideo()};
-document.getElementById('stop').onclick=()=>{if(ready)player.stopVideo()};
-window.onYouTubeIframeAPIReady=function(){player=new YT.Player('player',{height:'1',width:'1',videoId:'',playerVars:{playsinline:1},events:{onReady:()=>{ready=true;status('Player ready. Select a station and press Play.')}}})};
-const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
-loadSaved();
+const names=[
+"Lettuce Beats 🥬",
+"Broccoli Beats 🥦",
+"Iceberg Chill 🥬",
+"Bell Pepper Party 🌶️",
+"Red Cabbage Retro 🥬",
+"Road Trip 🚗"
+];
+
+let current=0;
+let player;
+let ready=false;
+
+const saved=JSON.parse(localStorage.getItem("bhajiwala")||"{}");
+
+document.getElementById("stations").innerHTML=names.map((name,i)=>`
+<div class="station">
+<h3>${name}</h3>
+<input id="url${i}" placeholder="Paste YouTube playlist link"
+value="${saved[i]||""}">
+<button onclick="saveStation(${i})">Save Playlist</button>
+<button onclick="selectStation(${i})">Play Station</button>
+</div>`).join("");
+
+function saveStation(i){
+const url=document.getElementById("url"+i).value.trim();
+saved[i]=url;
+localStorage.setItem("bhajiwala",JSON.stringify(saved));
+alert("Playlist saved!");
+}
+
+function getPlaylist(url){
+try{
+const u=new URL(url);
+return u.searchParams.get("list");
+}catch(e){return null}
+}
+
+function selectStation(i){
+saveStation(i);
+const id=getPlaylist(saved[i]||"");
+if(!id){alert("Please enter a valid YouTube playlist link.");return;}
+current=i;
+document.getElementById("now").innerText="Now Playing: "+names[i];
+if(!ready){alert("Player is loading. Please try again in a few seconds.");return;}
+player.loadPlaylist({list:id,listType:"playlist"});
+}
+
+function play(){if(player&&ready)player.playVideo();}
+function pause(){if(player&&ready)player.pauseVideo();}
+function stop(){if(player&&ready)player.stopVideo();}
+function next(){if(player&&ready)player.nextVideo();}
+function previous(){if(player&&ready)player.previousVideo();}
+
+function onYouTubeIframeAPIReady(){
+player=new YT.Player("player",{
+height:"250",
+width:"100%",
+playerVars:{playsinline:1},
+events:{
+onReady:function(){ready=true;},
+onError:function(){alert("This video or playlist cannot be played.");}
+}
+});
+}
 </script>
-</body></html>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
