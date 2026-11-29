@@ -44,6 +44,10 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:12px;fl
 .credit{font-family:Georgia,serif;font-style:italic;font-size:1.25rem;color:#fff3c4}
 .note{font-size:.78rem;opacity:.86;font-weight:500}
 
+
+.mini-controls{display:flex;align-items:center;gap:6px}
+.mini-btn{width:32px;height:32px;min-width:32px;border-radius:50%;background:#a8e83e;color:#17320e;font-size:13px;font-weight:900;display:grid;place-items:center;padding:0}
+.mini-btn:active{transform:scale(.94)}
 .song-list{display:grid;gap:8px;margin-top:14px;max-height:190px;overflow:auto}
 .song-row{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:11px 13px;border-radius:12px;background:#ffffff12;color:#fff;border:1px solid #ffffff25}
 .song-row>span:first-child{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#a8e83e;color:#17320e;font-weight:900}
@@ -69,12 +73,15 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:12px;fl
       <div class="now">
         <div class="cover" id="cover">🥦</div>
         <div class="track"><strong id="trackName">Lettuce Beats</strong><small id="trackSub">Choose a station to view its songs</small></div>
-        <div class="badge">▶ Play in player</div>
+        <div class="mini-controls" aria-label="Music controls">
+          <button class="mini-btn" id="playPause" type="button" aria-label="Play music">▶</button>
+          <button class="mini-btn" id="pauseMusic" type="button" aria-label="Pause music">Ⅱ</button>
+        </div>
       </div>
       <div id="songList" class="song-list" aria-live="polite">
         <button class="song-row" type="button" data-video="CerL_obhD9Y"><span>▶</span><span><b>Broccoli Beats – Punjabi Party Mix</b><small>Tap to play on this website</small></span></button>
       </div>
-      <div class="video-wrap"><iframe id="ytPlayer" title="English Bhajiwala music player" src="https://www.youtube-nocookie.com/embed/CerL_obhD9Y?enablejsapi=1&rel=0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <div class="video-wrap"><iframe id="ytPlayer" title="English Bhajiwala music player" src="https://www.youtube-nocookie.com/embed/CerL_obhD9Y?enablejsapi=1&controls=0&rel=0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
       <div class="status" id="status">Broccoli Beats has one configured track so far. Add more song links to build the full playlist.</div>
     </div>
 
@@ -120,7 +127,7 @@ function loadSong(index, autoplay=false){
   if(!songs.length) return;
   activeSong=(index+songs.length)%songs.length;
   const song=songs[activeSong];
-  player.src='https://www.youtube-nocookie.com/embed/'+song.id+'?enablejsapi=1&rel=0'+(autoplay?'&autoplay=1':'');
+  player.src='https://www.youtube-nocookie.com/embed/'+song.id+'?enablejsapi=1&controls=0&rel=0'+(autoplay?'&autoplay=1':'');
   trackName.textContent=stationData[activeStation].name;
   trackSub.textContent=song.title;
   statusEl.textContent='Now loaded on this page. Press Play inside the video if playback does not start automatically.';
@@ -153,6 +160,35 @@ function showStation(index){
 }
 stationButtons.forEach((button,index)=>button.addEventListener('click',()=>showStation(index)));
 showStation(1);
+
+let ytPlayer=null;
+function loadYouTubeAPI(){
+  if(window.YT && window.YT.Player){initYTPlayer();return;}
+  if(!document.getElementById('yt-api')){
+    const tag=document.createElement('script');
+    tag.id='yt-api';tag.src='https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+  }
+}
+function initYTPlayer(){
+  if(ytPlayer)return;
+  ytPlayer=new YT.Player('ytPlayer',{
+    events:{
+      onReady:()=>{statusEl.textContent='Ready. Use the small controls above to play or pause.';}
+    }
+  });
+}
+window.onYouTubeIframeAPIReady=initYTPlayer;
+document.getElementById('playPause').addEventListener('click',()=>{
+  if(!ytPlayer){loadYouTubeAPI();statusEl.textContent='Loading player… tap Play again in a moment.';return;}
+  const state=ytPlayer.getPlayerState();
+  if(state===YT.PlayerState.PLAYING){ytPlayer.pauseVideo();}
+  else{ytPlayer.playVideo();}
+});
+document.getElementById('pauseMusic').addEventListener('click',()=>{
+  if(ytPlayer)ytPlayer.pauseVideo();
+});
+loadYouTubeAPI();
 </script>
 </body>
 </html>
