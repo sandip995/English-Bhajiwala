@@ -2,833 +2,136 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GRN Mafia – Fresh Produce Division</title>
-
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    color: white;
-    background: #10271d;
-    min-height: 100vh;
-}
-
-/* HEADER */
-
-header {
-    padding: 25px 15px;
-    text-align: center;
-    background: linear-gradient(135deg, #102d20, #245b37);
-    border-bottom: 2px solid #a4d65e;
-}
-
-header h1 {
-    font-size: clamp(25px, 5vw, 42px);
-    color: #d5f5a4;
-    letter-spacing: 1px;
-}
-
-header p {
-    margin-top: 8px;
-    color: #e5f5d8;
-    font-size: 14px;
-}
-
-/* COLLECTION CENTRE SCENE */
-
-.scene {
-    position: relative;
-    min-height: 390px;
-    padding: 25px 15px;
-    overflow: hidden;
-    background:
-        linear-gradient(rgba(8,35,22,.30), rgba(8,35,22,.85)),
-        linear-gradient(180deg, #82b9a0 0%, #467e58 45%, #29442d 100%);
-}
-
-.sun {
-    position: absolute;
-    top: 25px;
-    right: 12%;
-    width: 65px;
-    height: 65px;
-    background: #ffe9a0;
-    border-radius: 50%;
-    box-shadow: 0 0 55px #ffe9a0;
-}
-
-.warehouse {
-    position: relative;
-    z-index: 1;
-    max-width: 900px;
-    margin: auto;
-    height: 210px;
-    background: #d0d2bc;
-    border: 7px solid #657363;
-    border-bottom: 15px solid #554d3d;
-    border-radius: 5px;
-    box-shadow: 0 12px 20px #10201866;
-}
-
-.roof {
-    position: absolute;
-    top: -32px;
-    left: -15px;
-    right: -15px;
-    height: 30px;
-    background: repeating-linear-gradient(
-        90deg,
-        #647d70 0px,
-        #647d70 25px,
-        #9eaa99 27px,
-        #9eaa99 30px
-    );
-    transform: skewX(-5deg);
-}
-
-.warehouse-sign {
-    text-align: center;
-    color: #24472d;
-    font-weight: bold;
-    font-size: 17px;
-    padding: 12px;
-}
-
-.door {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 45%;
-    height: 125px;
-    background: #384d3d;
-    border: 5px solid #e0ddc8;
-}
-
-.door::before {
-    content: "FRESH PRODUCE";
-    position: absolute;
-    top: 35%;
-    width: 100%;
-    text-align: center;
-    font-weight: bold;
-    color: #d6efb5;
-    font-size: 13px;
-}
-
-.scene-items {
-    position: relative;
-    z-index: 3;
-    display: flex;
-    justify-content: space-around;
-    align-items: end;
-    max-width: 900px;
-    margin: -15px auto 0;
-    gap: 8px;
-}
-
-.scene-person {
-    font-size: clamp(38px, 8vw, 65px);
-    text-align: center;
-    filter: drop-shadow(2px 4px 3px #17271d);
-}
-
-.scene-label {
-    font-size: 11px;
-    font-weight: bold;
-    color: white;
-    text-align: center;
-}
-
-.crates {
-    font-size: clamp(25px, 5vw, 42px);
-    text-align: center;
-}
-
-.ground {
-    position: absolute;
-    bottom: 0;
-    height: 45px;
-    width: 100%;
-    background: #263b29;
-    left: 0;
-}
-
-/* REMINDERS */
-
-.reminders {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    max-width: 900px;
-    margin: 22px auto;
-    padding: 0 15px;
-}
-
-.reminder {
-    background: #ffffff12;
-    border: 1px solid #9bbf76;
-    border-radius: 10px;
-    padding: 14px 8px;
-    text-align: center;
-    font-size: 13px;
-    font-weight: bold;
-    backdrop-filter: blur(8px);
-}
-
-/* MUSIC STATIONS */
-
-.stations-section {
-    max-width: 1000px;
-    margin: 30px auto 120px;
-    padding: 0 15px;
-}
-
-.section-title {
-    text-align: center;
-    color: #d8f4a8;
-    font-size: 23px;
-    margin-bottom: 20px;
-}
-
-.stations {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-}
-
-.station {
-    background: linear-gradient(145deg, #315c40, #183a29);
-    border: 1px solid #83b76b;
-    border-radius: 15px;
-    padding: 20px 8px;
-    text-align: center;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.station:hover {
-    transform: translateY(-4px);
-    background: #477b4c;
-}
-
-.station.active {
-    border: 2px solid #d6f69b;
-    box-shadow: 0 0 15px #a9e77b66;
-}
-
-.station-icon {
-    font-size: 35px;
-    margin-bottom: 9px;
-}
-
-.station h3 {
-    font-size: 14px;
-    margin-bottom: 6px;
-}
-
-.station p {
-    font-size: 11px;
-    color: #d0e8c9;
-}
-
-/* PLAYLIST */
-
-.playlist {
-    max-width: 700px;
-    margin: 25px auto;
-    padding: 15px;
-    background: #ffffff0d;
-    border-radius: 12px;
-}
-
-.playlist h3 {
-    color: #d6f5a0;
-    margin-bottom: 12px;
-}
-
-.song {
-    padding: 11px;
-    margin: 5px 0;
-    background: #ffffff12;
-    border-radius: 7px;
-    cursor: pointer;
-    font-size: 13px;
-}
-
-.song:hover {
-    background: #477b4c;
-}
-
-.song.playing {
-    color: #d9ff9b;
-    border: 1px solid #b6e68b;
-}
-
-/* MUSIC PLAYER */
-
-.player {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    background: #10251c;
-    border-top: 2px solid #8cbd64;
-    padding: 10px 14px;
-    z-index: 20;
-    box-shadow: 0 -5px 20px #0005;
-}
-
-.player-top {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    max-width: 900px;
-    margin: auto;
-}
-
-.album {
-    width: 43px;
-    height: 43px;
-    background: #416d42;
-    border-radius: 8px;
-    display: grid;
-    place-items: center;
-    font-size: 23px;
-    flex-shrink: 0;
-}
-
-.track-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.track-info strong {
-    font-size: 13px;
-    display: block;
-}
-
-.track-info small {
-    font-size: 10px;
-    color: #b9d0b6;
-}
-
-.controls {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.controls button {
-    background: none;
-    border: none;
-    color: white;
-    font-size: 21px;
-    cursor: pointer;
-}
-
-.controls .play {
-    background: #a5d66e;
-    color: #17351e;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-}
-
-.progress-area {
-    max-width: 900px;
-    margin: 8px auto 0;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 9px;
-    color: #d0dfca;
-}
-
-input[type="range"] {
-    accent-color: #a8d76e;
-    cursor: pointer;
-}
-
-#progress {
-    flex: 1;
-    height: 3px;
-}
-
-#volume {
-    width: 65px;
-}
-
-footer {
-    text-align: center;
-    color: #b9d4aa;
-    font-size: 11px;
-    padding: 15px;
-}
-
-/* MOBILE */
-
-@media(max-width:600px) {
-    .stations {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .scene {
-        min-height: 320px;
-    }
-
-    .warehouse {
-        height: 175px;
-    }
-
-    .door {
-        height: 100px;
-    }
-
-    .controls {
-        gap: 8px;
-    }
-
-    .controls button {
-        font-size: 18px;
-    }
-
-    .reminder {
-        font-size: 11px;
-    }
+*{box-sizing:border-box}
+:root{--green:#103b27;--lime:#a8df55;--cream:#f5f5dc}
+body{margin:0;background:#163c28;color:#fff;font-family:Arial,Helvetica,sans-serif}
+.hero{min-height:100vh;position:relative;background:
+ linear-gradient(180deg,rgba(7,35,22,.06) 0%,rgba(7,35,22,.05) 55%,rgba(7,35,22,.2) 100%),
+ url("grn-mafia-background.png?v=2") center center/cover no-repeat; padding:1px 14px 125px}
+.brand{height:clamp(110px,18vw,185px);max-width:1200px;margin:auto}
+.brand h1{position:absolute;left:5%;top:2%;margin:0;color:#064b29;font-size:clamp(30px,5vw,64px);font-weight:900;text-shadow:0 1px 0 #e6f3d1}
+.brand p{position:absolute;left:6%;top:clamp(58px,10vw,115px);margin:0;color:#fff;font-weight:bold;font-size:clamp(12px,2vw,21px)}
+.tagline{position:absolute;right:6%;top:5%;color:#064b29;font-size:clamp(18px,3vw,36px);font-weight:bold;font-style:italic;text-align:center}
+.reminders{max-width:1000px;margin:clamp(175px,25vw,260px) auto 12px;display:grid;grid-template-columns:repeat(4,1fr);gap:9px;position:relative;z-index:2}
+.reminder{background:rgba(12,57,34,.94);border:1px solid #c3e77a;border-radius:11px;padding:12px 8px;text-align:center;font-size:clamp(11px,1.25vw,15px);font-weight:700;box-shadow:0 4px 14px #17331c55}
+.stations-wrap{max-width:1000px;margin:0 auto;position:relative;z-index:3;padding:12px;background:rgba(13,55,33,.91);border:1px solid #c4e87d;border-radius:17px;box-shadow:0 8px 24px #102a1b66}
+.stations-title{text-align:center;margin:0 0 10px;color:#efffd2;font-size:clamp(18px,2.5vw,25px)}
+.stations{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.station{border:2px solid transparent;border-radius:12px;padding:12px 7px;cursor:pointer;background:linear-gradient(135deg,#f5f9dc,#d9efbd);color:#173d25;min-height:86px;text-align:center}
+.station.active{border-color:#8bcf39;box-shadow:0 0 0 3px #c8f58a66}
+.station .emoji{font-size:26px}.station strong{display:block;margin:4px 0 3px;font-size:14px}.station small{font-size:11px}
+.station:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ffe36d;outline-offset:2px}
+footer{text-align:center;color:#f5ffdf;font-weight:bold;margin:15px auto 0;text-shadow:0 1px 4px #183b24}
+.player{position:fixed;z-index:20;left:0;right:0;bottom:0;background:rgba(7,37,24,.97);border-top:2px solid var(--lime);padding:8px 13px 10px;box-shadow:0 -5px 20px #0006}
+.player-row{max-width:1050px;margin:auto;display:flex;align-items:center;gap:11px}
+.cover{width:43px;height:43px;flex:0 0 43px;border-radius:9px;background:#315f3c;display:grid;place-items:center;font-size:24px}
+.track{min-width:0;flex:1}.track strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.track small{color:#c8dfb9;font-size:11px}
+.controls{display:flex;align-items:center;gap:8px}.controls button{border:0;background:transparent;color:white;font-size:20px;cursor:pointer;padding:5px}.controls .play{width:38px;height:38px;border-radius:50%;background:#b7e96c;color:#173b24;font-weight:bold}
+.progress-row{max-width:1050px;margin:6px auto 0;display:flex;align-items:center;gap:7px;font-size:10px;color:#e4efd9}
+#progress{flex:1;min-width:30px}#volume{width:72px}
+#videoBox{position:fixed;z-index:18;right:12px;bottom:112px;width:min(260px,42vw);aspect-ratio:16/9;background:#000;border:2px solid #a8df55;border-radius:10px;overflow:hidden;display:none;box-shadow:0 4px 20px #0008}
+#ytplayer{width:100%;height:100%}
+.video-toggle{font-size:16px!important}
+@media(max-width:650px){
+ .hero{padding-left:9px;padding-right:9px;background-position:center top}
+ .brand{height:115px}.brand h1{top:12px;left:5%;font-size:clamp(27px,8vw,42px)}
+ .brand p{top:62px;left:6%;font-size:11px}.tagline{top:17px;right:5%;font-size:13px}
+ .reminders{margin-top:clamp(155px,43vw,215px);grid-template-columns:repeat(2,1fr);gap:7px}
+ .reminder{padding:9px 5px;font-size:10px}
+ .stations-wrap{padding:9px}.stations{grid-template-columns:repeat(2,1fr);gap:7px}
+ .station{min-height:77px;padding:8px 4px}.station strong{font-size:12px}.station small{font-size:10px}
+ .player{padding:7px 8px 9px}.player-row{gap:6px}.cover{width:34px;height:34px;flex-basis:34px;font-size:19px}
+ .track strong{font-size:11px}.track small{font-size:9px}.controls{gap:2px}.controls button{font-size:17px;padding:3px}.controls .play{width:33px;height:33px}
+ #volume{width:48px}.progress-row{font-size:9px}
 }
 </style>
 </head>
-
 <body>
-
-<header>
+<section class="hero">
+  <div class="brand">
     <h1>🥦 GRN Mafia</h1>
     <p>FRESH PRODUCE DIVISION</p>
-    <p>Fresh Beats. Farm Fresh Vibes.</p>
-</header>
+    <div class="tagline">♪ Good Music.<br>Fresh Vibes.</div>
+  </div>
 
-<!-- COLLECTION CENTRE BACKGROUND -->
+  <section class="reminders" aria-label="Team reminders">
+    <div class="reminder">📦 Inventory एवढी का आहे?</div>
+    <div class="reminder">🚜 Visits का नाही चालू झाल्या?</div>
+    <div class="reminder">📋 Field Visit consider नाही होणार — Need RCA.</div>
+    <div class="reminder">💰 Rate update kro all!</div>
+  </section>
 
-<section class="scene">
-
-    <div class="sun"></div>
-
-    <div class="warehouse">
-        <div class="roof"></div>
-        <div class="warehouse-sign">
-            FRESH VEGETABLE COLLECTION CENTRE
-        </div>
-        <div class="door"></div>
-    </div>
-
-    <div class="scene-items">
-
-        <div>
-            <div class="scene-person">👨🏻‍🌾</div>
-            <div class="scene-label">FARMERS</div>
-        </div>
-
-        <div>
-            <div class="crates">🥦🥬</div>
-            <div class="scene-label">FRESH PRODUCE</div>
-        </div>
-
-        <div>
-            <div class="scene-person">🧑🏻‍🌾</div>
-            <div class="scene-label">GRADING</div>
-        </div>
-
-        <div>
-            <div class="crates">🫑🥒</div>
-            <div class="scene-label">SORTING</div>
-        </div>
-
-        <div>
-            <div class="scene-person">🚚</div>
-            <div class="scene-label">DISPATCH</div>
-        </div>
-
-    </div>
-
-    <div class="ground"></div>
-
+  <section class="stations-wrap">
+    <h2 class="stations-title">🎵 MUSIC STATIONS</h2>
+    <div class="stations" id="stations"></div>
+  </section>
+  <footer>Made with love by Sandip 💚</footer>
 </section>
 
-<!-- REMINDERS -->
-
-<section class="reminders">
-
-    <div class="reminder">
-        📦 Inventory एवढी का आहे?
-    </div>
-
-    <div class="reminder">
-        🚜 Visits का नाही चालू झाल्या?
-    </div>
-
-    <div class="reminder">
-        📋 Field Visit consider नाही होणार — Need RCA.
-    </div>
-
-    <div class="reminder">
-        💰 Rate update kro all!
-    </div>
-
-</section>
-
-<!-- MUSIC STATIONS -->
-
-<section class="stations-section">
-
-    <h2 class="section-title">
-        🎧 CHOOSE YOUR STATION
-    </h2>
-
-    <div class="stations">
-
-        <div class="station" onclick="selectStation('lettuce',this)">
-            <div class="station-icon">🥬</div>
-            <h3>Lettuce Beats</h3>
-            <p>Bollywood Lo-fi</p>
-        </div>
-
-        <div class="station" onclick="selectStation('broccoli',this)">
-            <div class="station-icon">🥦</div>
-            <h3>Broccoli Beats</h3>
-            <p>Punjabi & Party</p>
-        </div>
-
-        <div class="station" onclick="selectStation('iceberg',this)">
-            <div class="station-icon">🧊</div>
-            <h3>Iceberg Chill</h3>
-            <p>Romantic Hindi</p>
-        </div>
-
-        <div class="station" onclick="selectStation('pepper',this)">
-            <div class="station-icon">🫑</div>
-            <h3>Bell Pepper Party</h3>
-            <p>Dance Hits</p>
-        </div>
-
-        <div class="station" onclick="selectStation('cabbage',this)">
-            <div class="station-icon">🥬</div>
-            <h3>Retro Cabbage</h3>
-            <p>90s & 2000s</p>
-        </div>
-
-        <div class="station" onclick="selectStation('roadtrip',this)">
-            <div class="station-icon">🚗</div>
-            <h3>Road Trip</h3>
-            <p>Hindi & Punjabi</p>
-        </div>
-
-    </div>
-
-    <div class="playlist">
-        <h3 id="playlistTitle">🎵 Select a station</h3>
-        <div id="songList">
-            Choose one of the six stations above.
-        </div>
-    </div>
-
-</section>
-
-<footer>
-    From Farm to Freshness 🌱
-    <br><br>
-    Made with love by Sandip ❤️
-</footer>
-
-<!-- MUSIC PLAYER -->
-
+<div id="videoBox"><div id="ytplayer"></div></div>
 <div class="player">
-
-    <div class="player-top">
-
-        <div class="album">🎵</div>
-
-        <div class="track-info">
-            <strong id="trackName">GRN Mafia Radio</strong>
-            <small id="stationName">Select your station</small>
-        </div>
-
-        <div class="controls">
-
-            <button onclick="previousSong()">⏮</button>
-
-            <button class="play" onclick="togglePlay()" id="playButton">
-                ▶
-            </button>
-
-            <button onclick="nextSong()">⏭</button>
-
-        </div>
-
-    </div>
-
-    <div class="progress-area">
-
-        <span id="currentTime">0:00</span>
-
-        <input type="range" id="progress"
-        min="0" max="100" value="0">
-
-        <span id="duration">0:00</span>
-
-        <input type="range" id="volume"
-        min="0" max="1" step="0.01" value="0.3">
-
-    </div>
-
+ <div class="player-row">
+  <div class="cover" id="cover">🎵</div>
+  <div class="track"><strong id="trackTitle">GRN Mafia Radio</strong><small id="trackSub">Choose a music station</small></div>
+  <div class="controls">
+   <button type="button" onclick="previousStation()" aria-label="Previous station">⏮</button>
+   <button type="button" class="play" id="playBtn" onclick="togglePlay()" aria-label="Play or pause">▶</button>
+   <button type="button" onclick="nextStation()" aria-label="Next station">⏭</button>
+   <button type="button" class="video-toggle" onclick="toggleVideo()" aria-label="Show or hide video">▣</button>
+  </div>
+ </div>
+ <div class="progress-row">
+  <span id="elapsed">0:00</span><input id="progress" type="range" min="0" max="100" value="0" aria-label="Playback position">
+  <span id="duration">0:00</span><span>🔊</span><input id="volume" type="range" min="0" max="100" value="30" aria-label="Volume">
+ </div>
 </div>
 
-<audio id="audio" preload="metadata"></audio>
-
 <script>
-
-/*
-ADD YOUR MP3 FILES HERE.
-
-Example:
-src: "music/broccoli/brown-munde.mp3"
-
-The files must exist in your GitHub repository.
-*/
-
-const stations = {
-
-    lettuce: {
-        name: "Lettuce Beats",
-        icon: "🥬",
-        songs: [
-            { title: "Song 1", src: "music/lettuce/song1.mp3" },
-            { title: "Song 2", src: "music/lettuce/song2.mp3" }
-        ]
-    },
-
-    broccoli: {
-        name: "Broccoli Beats",
-        icon: "🥦",
-        songs: [
-            { title: "Punjabi Party Mix", src: "music/broccoli/party-mix.mp3" },
-            { title: "Song 2", src: "music/broccoli/song2.mp3" }
-        ]
-    },
-
-    iceberg: {
-        name: "Iceberg Chill",
-        icon: "🧊",
-        songs: [
-            { title: "Song 1", src: "music/iceberg/song1.mp3" },
-            { title: "Song 2", src: "music/iceberg/song2.mp3" }
-        ]
-    },
-
-    pepper: {
-        name: "Bell Pepper Party",
-        icon: "🫑",
-        songs: [
-            { title: "Song 1", src: "music/bell-pepper/song1.mp3" },
-            { title: "Song 2", src: "music/bell-pepper/song2.mp3" }
-        ]
-    },
-
-    cabbage: {
-        name: "Retro Cabbage",
-        icon: "🥬",
-        songs: [
-            { title: "Song 1", src: "music/retro-cabbage/song1.mp3" },
-            { title: "Song 2", src: "music/retro-cabbage/song2.mp3" }
-        ]
-    },
-
-    roadtrip: {
-        name: "Road Trip",
-        icon: "🚗",
-        songs: [
-            { title: "Song 1", src: "music/road-trip/song1.mp3" },
-            { title: "Song 2", src: "music/road-trip/song2.mp3" }
-        ]
-    }
-
-};
-
-const audio = document.getElementById("audio");
-
-let currentStation = null;
-let currentIndex = 0;
-
-function selectStation(id, element) {
-
-    currentStation = id;
-    currentIndex = 0;
-
-    document.querySelectorAll(".station").forEach(card => {
-        card.classList.remove("active");
-    });
-
-    element.classList.add("active");
-
-    document.getElementById("playlistTitle").textContent =
-        stations[id].icon + " " + stations[id].name;
-
-    document.getElementById("stationName").textContent =
-        stations[id].name;
-
-    renderSongs();
-
-    loadSong();
-}
-
-function renderSongs() {
-
-    const list = document.getElementById("songList");
-
-    list.innerHTML = "";
-
-    stations[currentStation].songs.forEach((song, index) => {
-
-        const item = document.createElement("div");
-
-        item.className = "song";
-
-        item.textContent = "▶  " + song.title;
-
-        item.onclick = () => {
-            currentIndex = index;
-            loadSong();
-            playSong();
-        };
-
-        list.appendChild(item);
-
-    });
-
-}
-
-function loadSong() {
-
-    if (!currentStation) return;
-
-    const song = stations[currentStation].songs[currentIndex];
-
-    audio.src = song.src;
-
-    document.getElementById("trackName").textContent =
-        song.title;
-
-    document.getElementById("stationName").textContent =
-        stations[currentStation].name;
-
-    document.getElementById("playButton").textContent = "▶";
-
-}
-
-function playSong() {
-
-    audio.play().then(() => {
-        document.getElementById("playButton").textContent = "Ⅱ";
-    }).catch(() => {
-        document.getElementById("playButton").textContent = "▶";
-        alert("Music file not found. Add the MP3 file to your GitHub music folder.");
-    });
-
-}
-
-function togglePlay() {
-
-    if (!currentStation) {
-        alert("Please select a music station first.");
-        return;
-    }
-
-    if (audio.paused) {
-        playSong();
-    } else {
-        audio.pause();
-        document.getElementById("playButton").textContent = "▶";
-    }
-
-}
-
-function nextSong() {
-
-    if (!currentStation) return;
-
-    currentIndex =
-        (currentIndex + 1) % stations[currentStation].songs.length;
-
-    loadSong();
-    playSong();
-    renderSongs();
-
-}
-
-function previousSong() {
-
-    if (!currentStation) return;
-
-    currentIndex =
-        (currentIndex - 1 + stations[currentStation].songs.length)
-        % stations[currentStation].songs.length;
-
-    loadSong();
-    playSong();
-    renderSongs();
-
-}
-
-audio.volume = 0.3;
-
-document.getElementById("volume").addEventListener("input", function() {
-    audio.volume = this.value;
+const stations=[
+ {name:"Lettuce Beats",genre:"Bollywood Lo-fi",emoji:"🥬",video:"9TlNMLBR5BY",list:"RD9TlNMLBR5BY"},
+ {name:"Broccoli Beats",genre:"Punjabi & Party",emoji:"🥦",video:"M7vXOK_ZKY0",list:"RDM7vXOK_ZKY0"},
+ {name:"Iceberg Chill",genre:"Romantic Hindi",emoji:"🧊",video:"1KEuyuisa6Y",list:"RD1KEuyu6Y"},
+ {name:"Bell Pepper Party",genre:"Dance Hits",emoji:"🫑",video:"Dp6lbdoprZ0",list:"RDDp6lbdoprZ0"},
+ {name:"Retro Cabbage",genre:"90s & 2000s Classics",emoji:"🥬",video:"IhmAOZaGoTc",list:"RDIhmAOZaGoTc"},
+ {name:"Road Trip",genre:"Hindi & Punjabi",emoji:"🚗",video:"XdyGSlpecOI",list:"RDXdyGSlpecOI"}
+];
+let current=0,player=null,apiReady=false,playing=false;
+const grid=document.getElementById("stations");
+stations.forEach((s,i)=>{
+ const b=document.createElement("button");b.type="button";b.className="station";
+ b.innerHTML=`<span class="emoji">${s.emoji}</span><strong>${s.name}</strong><small>${s.genre}</small>`;
+ b.addEventListener("click",()=>selectStation(i));grid.appendChild(b);
 });
-
-audio.addEventListener("timeupdate", () => {
-
-    if (!audio.duration) return;
-
-    document.getElementById("progress").value =
-        (audio.currentTime / audio.duration) * 100;
-
-    document.getElementById("currentTime").textContent =
-        formatTime(audio.currentTime);
-
-    document.getElementById("duration").textContent =
-        formatTime(audio.duration);
-
-});
-
-document.getElementById("progress").addEventListener("input", function() {
-
-    if (audio.duration) {
-        audio.currentTime = (this.value / 100) * audio.duration;
-    }
-
-});
-
-audio.addEventListener("ended", nextSong);
-
-function formatTime(seconds) {
-
-    if (!Number.isFinite(seconds)) return "0:00";
-
-    const min = Math.floor(seconds / 60);
-    const sec = Math.floor(seconds % 60);
-
-    return min + ":" + String(sec).padStart(2, "0");
-
+function selectStation(i){
+ current=(i+stations.length)%stations.length;const s=stations[current];
+ document.querySelectorAll(".station").forEach((b,n)=>b.classList.toggle("active",n===current));
+ document.getElementById("cover").textContent=s.emoji;
+ document.getElementById("trackTitle").textContent=s.name;
+ document.getElementById("trackSub").textContent=s.genre;
+ document.getElementById("videoBox").style.display="block";
+ if(apiReady){player.loadVideoById(s.video);playing=true;setPlayIcon();}
 }
-
+function onYouTubeIframeAPIReady(){
+ player=new YT.Player("ytplayer",{width:"100%",height:"100%",playerVars:{playsinline:1,rel:0},events:{
+  onReady:e=>{apiReady=true;e.target.setVolume(30);e.target.cueVideoById(stations[current].video);},
+  onStateChange:e=>{if(e.data===YT.PlayerState.PLAYING){playing=true;setPlayIcon()}else if(e.data===YT.PlayerState.PAUSED||e.data===YT.PlayerState.ENDED){playing=false;setPlayIcon()}},
+  onError:e=>{document.getElementById("trackSub").textContent="This video cannot be embedded. Try another station.";playing=false;setPlayIcon();}
+ }});
+}
+function togglePlay(){if(!apiReady)return;if(playing)player.pauseVideo();else player.playVideo();}
+function setPlayIcon(){document.getElementById("playBtn").textContent=playing?"Ⅱ":"▶";}
+function nextStation(){selectStation(current+1)}
+function previousStation(){selectStation(current-1)}
+function toggleVideo(){const box=document.getElementById("videoBox");box.style.display=box.style.display==="none"?"block":"none";}
+document.getElementById("volume").addEventListener("input",e=>{if(apiReady)player.setVolume(Number(e.target.value));});
+function fmt(n){if(!Number.isFinite(n)||n<0)return"0:00";return Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0");}
+setInterval(()=>{if(!apiReady)return;try{let d=player.getDuration()||0,t=player.getCurrentTime()||0;document.getElementById("progress").value=d?100*t/d:0;document.getElementById("elapsed").textContent=fmt(t);document.getElementById("duration").textContent=fmt(d);}catch(e){}},500);
+document.getElementById("progress").addEventListener("change",e=>{if(apiReady){let d=player.getDuration()||0;player.seekTo(d*Number(e.target.value)/100,true);}});
+selectStation(0);
 </script>
-
+<script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>
