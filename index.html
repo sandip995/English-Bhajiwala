@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>GRN Mafia – Fresh Produce Division</title>
 
 <style>
@@ -48,7 +49,7 @@ header p {
     text-shadow: 2px 2px 5px black;
 }
 
-/* REMINDERS */
+/* DAILY REMINDERS */
 
 .reminders {
     display: grid;
@@ -208,6 +209,21 @@ header p {
     accent-color: #65df87;
 }
 
+/* SIGNATURE */
+
+.signature {
+    text-align: center;
+    margin: 22px auto 8px;
+    padding: 10px;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    text-shadow: 2px 2px 5px black;
+    letter-spacing: 0.5px;
+}
+
+/* VIDEO BUTTON */
+
 .video-toggle {
     position: fixed;
     right: 12px;
@@ -333,6 +349,14 @@ header p {
 
 </div>
 
+<!-- YOUR SIGNATURE -->
+
+<footer class="signature">
+    Made with ❤️ by Sandip
+</footer>
+
+<!-- VIDEO WINDOW -->
+
 <div class="video-box" id="video-box">
     <div id="youtube-player"></div>
 </div>
@@ -340,6 +364,8 @@ header p {
 <button class="video-toggle" onclick="toggleVideo()">
     SHOW / HIDE VIDEO
 </button>
+
+<!-- MUSIC PLAYER -->
 
 <div class="player">
 
