@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRN Mafia – Fresh Produce Division</title>
+
+<style>
+:root {
+  --green: #176b3a;
+  --lime: #b8e986;
+  --glass: rgba(7,32,22,.78);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: #102b20 url("grn-mafia-background.png") center/cover fixed no-repeat;
+  min-height: 100vh;
+}
+
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg,rgba(4,25,17,.72),rgba(5,30,20,.45));
+  z-index: -1;
+}
+
+.wrap {
+  width: min(1050px,94%);
+  margin: auto;
+  padding: 24px 0 150px;
+}
+
+header {
+  text-align: center;
+  padding: 22px 12px 18px;
+}
+
+h1 {
+  font-size: clamp(30px,6vw,54px);
+  margin: 0 0 6px;
+  text-shadow: 0 3px 12px #000;
+}
+
+.kicker {
+  letter-spacing: 3px;
+  font-weight: 800;
+  color: var(--lime);
+  font-size: 13px;
+}
+
+.tagline {
+  margin: 12px 0 0;
+  font-size: 17px;
+}
+
+.panel {
+  background: var(--glass);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 18px;
+  padding: 20px;
+  margin: 18px 0;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px #0005;
+}
+
+.reminders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 12px;
+}
+
+.reminder {
+  background: rgba(255,255,255,.1);
+  border: 1px solid #ffffff30;
+  border-radius: 12px;
+  padding: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 22px;
+}
+
+.stations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 13px;
+}
+
+.station {
+  width: 100%;
+  text-align: left;
+  color: white;
+  background: linear-gradient(135deg,#1b7144dd,#0c3829ee);
+  border: 1px solid #ffffff35;
+  border-radius: 15px;
+  padding: 16px;
+  cursor: pointer;
+  transition: .18s;
+}
+
+.station:hover,
+.station.active {
+  transform: translateY(-2px);
+  border-color: var(--lime);
+  box-shadow: 0 0 0 2px #b8e98655;
+}
+
+.station strong {
+  display: block;
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.station small {
+  color: #d9f4d5;
+}
+
+.hint {
+  font-size: 13px;
+  color: #e1eee3;
+  margin: 12px 0 0;
+  line-height: 1.5;
+}
+
+#videoBox {
+  display: none;
+  margin-top: 16px;
+  max-width: 480px;
+  aspect-ratio: 16/9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+}
+
+#videoBox.show {
+  display: block;
+}
+
+#ytplayer {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+footer {
+  text-align: center;
+  padding: 24px 0;
+  color: #e9f7e9;
+  font-weight: 700;
+}
+
+.player {
+  position: fixed;
+  z-index: 5;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(5,22,16,.96);
+  border-top: 1px solid #ffffff30;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  backdrop-filter: blur(12px);
+}
+
+.player-inner {
+  max-width: 1050px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(140px,1fr) auto minmax(120px,1fr);
+  gap: 12px;
+  align-items: center;
+}
+
+.track { min-width: 0; }
+
+.track b {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track small { color: #b9d5c1; }
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.controls button {
+  border: 0;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  background: #245c3d;
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.controls button.main {
+  background: #b8e986;
+  color: #12351f;
+  width: 42px;
+  height: 42px;
+  font-weight: bold;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  justify-content: flex-end;
+}
+
+.right button {
+  background: transparent;
+  color: white;
+  border: 1px solid #ffffff55;
+  border-radius: 18px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+input[type=range] {
+  accent-color: #b8e986;
+  min-width: 0;
+}
+
+.progress-row {
+  max-width: 1050px;
+  margin: 7px auto 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #c8d8ce;
+}
+
+#progress {
+  width: 100%;
+  height: 4px;
+  cursor: pointer;
+}
+
+#volume { width: 75px; }
+
+#status {
+  font-size: 12px;
+  color: #ffe7a6;
+  margin-top: 8px;
+  min-height: 15px;
+}
+
+@media(max-width:650px) {
+  .wrap { padding-top: 12px; }
+  .panel { padding: 15px; }
+
+  .player-inner {
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+
+  .track { grid-column: 1; }
+
+  .controls {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .right {
+    grid-column: 1/-1;
+    justify-content: flex-end;
+  }
+
+  .right label { font-size: 11px; }
+  .right button { font-size: 11px; }
+  .progress-row { margin-top: 5px; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="wrap">
+
+<header>
+  <h1>🥦 GRN Mafia</h1>
+  <div class="kicker">FRESH PRODUCE DIVISION</div>
+  <p class="tagline">♪ Good Music. Fresh Vibes.</p>
+</header>
+
+<section class="panel">
+  <h2>📢 Daily Reminders</h2>
+
+  <div class="reminders">
+    <div class="reminder">📦 Inventory एवढी का आहे?</div>
+
+    <div class="reminder">🚜 Visits का नाही चालू झाल्या?</div>
+
+    <div class="reminder">
+      📋 Field Visit consider नाही होणार — Need RCA.
+    </div>
+
+    <div class="reminder">💰 Rate update kro all!</div>
+  </div>
+</section>
+
+<section class="panel">
+
+  <h2>🎵 MUSIC STATIONS</h2>
+
+  <div class="stations" id="stations"></div>
+
+  <p class="hint">
+    Choose a station to load its YouTube track.
+    Press Play to start.
+  </p>
+
+  <div id="videoBox">
+    <div id="ytplayer"></div>
+  </div>
+
+  <div id="status">
+    Select a music station to begin.
+  </div>
+
+</section>
+
+<footer>
+  Made with love by Sandip 💚
+</footer>
+
+</main>
+
+<!-- MUSIC PLAYER -->
+
+<div class="player">
+
+  <div class="player-inner">
+
+    <div class="track">
+      <b id="trackTitle">No station selected</b>
+      <small id="trackSub">Choose a music station above</small>
+    </div>
+
+    <div class="controls">
+
+      <button id="prev">⏮</button>
+
+      <button id="play" class="main">▶</button>
+
+      <button id="next">⏭</button>
+
+    </div>
+
+    <div class="right">
+
+      <button id="videoToggle">Show video</button>
+
+      <label for="volume">Vol</label>
+
+      <input id="volume" type="range"
+        min="0" max="100" value="70">
+
+    </div>
+
+  </div>
+
+  <div class="progress-row">
+
+    <span id="elapsed">0:00</span>
+
+    <input id="progress" type="range"
+      min="0" max="1000" value="0">
+
+    <span id="duration">0:00</span>
+
+  </div>
+
+</div>
+
+<script>
+
+// ALL SIX MUSIC STATIONS
+
+const stations = [
+
+{
+name: "🥬 Lettuce Beats",
+desc: "Bollywood Lo-fi",
+video: "9TlNMLBR5BY",
+url: "https://www.youtube.com/watch?v=9TlNMLBR5BY&list=RD9TlNMLBR5BY&start_radio=1"
+},
+
+{
+name: "🥦 Broccoli Beats",
+desc: "Punjabi & Party",
+video: "M7vXOK_ZKY0",
+url: "https://www.youtube.com/watch?v=M7vXOK_ZKY0&list=RDM7vXOK_ZKY0&start_radio=1"
+},
+
+{
+name: "🧊 Iceberg Chill",
+desc: "Romantic Hindi",
+video: "1KEuyuisa6Y",
+url: "https://www.youtube.com/watch?v=1KEuyuisa6Y&list=RD1KEuyuisa6Y&start_radio=1"
+},
+
+{
+name: "🫑 Bell Pepper Party",
+desc: "Dance Hits",
+video: "Dp6lbdoprZ0",
+url: "https://www.youtube.com/watch?v=Dp6lbdoprZ0&list=RDDp6lbdoprZ0&start_radio=1"
+},
+
+{
+name: "🥬 Retro Cabbage",
+desc: "90s & 2000s Classics",
+video: "IhmAOZaGoTc",
+url: "https://www.youtube.com/watch?v=IhmAOZaGoTc&list=RDIhmAOZaGoTc&start_radio=1"
+},
+
+{
+name: "🚗 Road Trip",
+desc: "Hindi & Punjabi",
+video: "XdyGSlpecOI",
+url: "https://www.youtube.com/watch?v=XdyGSlpecOI&list=RDXdyGSlpecOI&start_radio=1"
+}
+
+];
+
+const $ = id => document.getElementById(id);
+
+let selected = -1;
+let player = null;
+let apiReady = false;
+let queuedIndex = -1;
+
+// CREATE STATION CARDS AUTOMATICALLY
+
+function renderStations() {
+
+  const box = $("stations");
+
+  stations.forEach((s,i) => {
+
+    const b = document.createElement("button");
+
+    b.className = "station";
+    b.type = "button";
+
+    b.innerHTML =
+      `<strong>${s.name}</strong><small>${s.desc}</small>`;
+
+    b.addEventListener("click", () => selectStation(i));
+
+    box.appendChild(b);
+
+  });
+
+}
+
+// SELECT STATION
+
+function selectStation(i) {
+
+  selected = (i + stations.length) % stations.length;
+
+  queuedIndex = selected;
+
+  const s = stations[selected];
+
+  $("trackTitle").textContent = s.name;
+  $("trackSub").textContent = s.desc;
+
+  document.querySelectorAll(".station").forEach((el,index) => {
+    el.classList.toggle("active", index === selected);
+  });
+
+  $("progress").value = 0;
+
+  if (apiReady && player) {
+    player.loadVideoById(s.video);
+    player.playVideo();
+    status("Loading " + s.name + "…");
+  } else {
+    status("Connecting to YouTube player…");
+  }
+
+  $("play").textContent = "Ⅱ";
+
+}
+
+// PLAY / PAUSE
+
+function togglePlay() {
+
+  if (selected < 0) {
+    selectStation(0);
+    return;
+  }
+
+  if (!apiReady || !player) {
+    status("Player is still loading. Try again shortly.");
+    return;
+  }
+
+  const state = player.getPlayerState();
+
+  if (state === YT.PlayerState.PLAYING) {
+
+    player.pauseVideo();
+    $("play").textContent = "▶";
+
+  } else {
+
+    player.playVideo();
+    $("play").textContent = "Ⅱ";
+
+  }
+
+}
+
+// TIME FORMAT
+
+function fmt(sec) {
+
+  if (!Number.isFinite(sec) || sec < 0) return "0:00";
+
+  let m = Math.floor(sec / 60);
+  let s = Math.floor(sec % 60);
+
+  return m + ":" + String(s).padStart(2,"0");
+
+}
+
+// UPDATE PROGRESS BAR
+
+function updateProgress() {
+
+  if (!player || !apiReady) return;
+
+  try {
+
+    const d = player.getDuration();
+    const t = player.getCurrentTime();
+
+    if (d > 0) {
+
+      $("progress").value = Math.round(t / d * 1000);
+
+      $("duration").textContent = fmt(d);
+
+    }
+
+    $("elapsed").textContent = fmt(t);
+
+  } catch(e) {}
+
+}
+
+function status(msg) {
+  $("status").textContent = msg;
+}
+
+// PLAYER BUTTONS
+
+$("prev").addEventListener("click", () => {
+  selectStation(selected <= 0 ? stations.length - 1 : selected - 1);
+});
+
+$("next").addEventListener("click", () => {
+  selectStation(selected < 0 ? 0 : selected + 1);
+});
+
+$("play").addEventListener("click", togglePlay);
+
+// SHOW / HIDE VIDEO
+
+$("videoToggle").addEventListener("click", () => {
+
+  const box = $("videoBox");
+
+  box.classList.toggle("show");
+
+  $("videoToggle").textContent =
+    box.classList.contains("show") ? "Hide video" : "Show video";
+
+});
+
+// VOLUME CONTROL
+
+$("volume").addEventListener("input", e => {
+
+  if (player && apiReady) {
+    player.setVolume(Number(e.target.value));
+  }
+
+});
+
+// SEEK MUSIC
+
+$("progress").addEventListener("change", e => {
+
+  if (player && apiReady) {
+
+    const d = player.getDuration();
+
+    if (d > 0) {
+      player.seekTo(d * Number(e.target.value) / 1000, true);
+    }
+
+  }
+
+});
+
+// CREATE STATIONS
+
+renderStations();
+
+// YOUTUBE PLAYER API
+
+window.onYouTubeIframeAPIReady = function() {
+
+  apiReady = true;
+
+  player = new YT.Player("ytplayer", {
+
+    height: "100%",
+    width: "100%",
+
+    videoId: stations[0].video,
+
+    playerVars: {
+      playsinline: 1,
+      rel: 0,
+      controls: 1,
+      enablejsapi: 1
+    },
+
+    events: {
+
+      onReady: function(e) {
+
+        e.target.setVolume(Number($("volume").value));
+
+        status("Ready. Select a station and press Play.");
+
+        if (queuedIndex >= 0) {
+          e.target.cueVideoById(stations[queuedIndex].video);
+        }
+
+      },
+
+      onStateChange: function(e) {
+
+        if (e.data === YT.PlayerState.PLAYING) {
+
+          $("play").textContent = "Ⅱ";
+
+          status("Now playing: " + stations[selected]?.name);
+
+        }
+
+        else if (
+          e.data === YT.PlayerState.PAUSED ||
+          e.data === YT.PlayerState.ENDED
+        ) {
+
+          $("play").textContent = "▶";
+
+        }
+
+      },
+
+      onError: function(e) {
+
+        $("play").textContent = "▶";
+
+        status(
+          "This video cannot play inside the website. Try another station."
+        );
+
+      }
+
+    }
+
+  });
+
+};
+
+// UPDATE PLAYER TIME EVERY SECOND
+
+setInterval(updateProgress, 1000);
+
+// LOAD YOUTUBE API
+
+const tag = document.createElement("script");
+
+tag.src = "https://www.youtube.com/iframe_api";
+
+document.head.appendChild(tag);
+
+</script>
+
+</body>
+</html>
