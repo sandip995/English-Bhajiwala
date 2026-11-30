@@ -1,77 +1,671 @@
-/* MAKE BACKGROUND MORE VISIBLE */
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b20">
+<title>GRN Mafia – Fresh Produce Division</title>
+
+<style>
+:root {
+  --green: #123b2a;
+  --lime: #c7f36b;
+  --glass: rgba(5,25,17,.68);
+  --line: rgba(255,255,255,.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #102b20 url("grn-mafia-background.png") center center/cover fixed no-repeat;
+}
+
 body:before {
   content: "";
   position: fixed;
   inset: 0;
-  background: rgba(4, 25, 17, 0.25);
+  background: rgba(3,20,13,.36);
   z-index: -1;
 }
 
-/* COMPACT PANELS */
-.panel {
-  background: rgba(7, 32, 22, 0.55);
-  border: 1px solid rgba(255,255,255,0.22);
-  border-radius: 14px;
-  padding: 12px;
-  margin: 12px 0;
-  backdrop-filter: blur(3px);
+.page {
+  width: min(1050px,94%);
+  margin: 0 auto;
+  padding: 24px 0 115px;
 }
 
-/* SMALLER REMINDER CARDS */
+header {
+  text-align: center;
+  padding: 18px 12px 20px;
+  text-shadow: 0 2px 12px #000;
+}
+
+.logo {
+  font-size: clamp(32px,7vw,58px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin: 0;
+  color: #eaffd0;
+}
+
+.kicker {
+  font-size: 12px;
+  letter-spacing: 4px;
+  font-weight: 800;
+  color: var(--lime);
+  margin: 7px 0;
+}
+
+.tagline {
+  font-size: 14px;
+  margin: 9px 0 0;
+  color: #f4ffe9;
+}
+
+.panel {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 15px;
+  margin: 12px 0;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 8px 28px rgba(0,0,0,.18);
+}
+
+h2 {
+  font-size: 17px;
+  margin: 0 0 12px;
+  color: #eaffd0;
+}
+
 .reminders {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-}
-
-.reminder {
-  background: rgba(255,255,255,0.12);
-  border: 1px solid rgba(255,255,255,0.25);
-  border-radius: 9px;
-  padding: 9px;
-  font-size: 12px;
-  line-height: 1.3;
-}
-
-/* SMALLER MUSIC STATIONS */
-.stations {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4,minmax(0,1fr));
   gap: 9px;
 }
 
-.station {
-  background: rgba(18, 92, 54, 0.75);
-  border: 1px solid rgba(255,255,255,0.3);
-  border-radius: 11px;
+.reminder {
+  min-height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   padding: 10px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.stations {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 10px;
+}
+
+.station {
+  cursor: pointer;
+  text-align: left;
+  color: white;
+  background: rgba(24,91,55,.78);
+  border: 1px solid rgba(255,255,255,.27);
+  border-radius: 12px;
+  padding: 12px;
+  min-height: 76px;
+  transition: transform .15s,background .15s;
+}
+
+.station:hover,
+.station.active {
+  background: rgba(80,139,62,.92);
+  transform: translateY(-2px);
+  outline: 1px solid var(--lime);
 }
 
 .station strong {
+  display: block;
   font-size: 14px;
-  margin-bottom: 3px;
+  margin-bottom: 5px;
 }
 
 .station small {
+  display: block;
+  color: #e3f5d9;
   font-size: 11px;
 }
 
+.hint {
+  font-size: 12px;
+  color: #d8e9d8;
+  margin: 10px 0 0;
+}
+
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: #e0f0dc;
+  margin: 20px 0 0;
+}
+
+/* MUSIC PLAYER */
+
+.playerbar {
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  width: min(680px,calc(100% - 20px));
+  padding: 9px 12px;
+  background: rgba(3,20,14,.94);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 15px;
+  box-shadow: 0 8px 30px #0008;
+  backdrop-filter: blur(8px);
+}
+
+.player-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.now {
+  flex: 1;
+  min-width: 0;
+}
+
+.now strong {
+  display: block;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.now small {
+  display: block;
+  font-size: 10px;
+  color: #c8ddc6;
+  margin-top: 2px;
+}
+
+button.control {
+  border: 0;
+  border-radius: 9px;
+  background: #d7f69c;
+  color: #143321;
+  font-weight: 900;
+  min-width: 32px;
+  height: 31px;
+  padding: 0 9px;
+  cursor: pointer;
+}
+
+button.control.main {
+  min-width: 42px;
+  font-size: 16px;
+}
+
+#volume {
+  width: 65px;
+  accent-color: #c7f36b;
+}
+
+.player-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 7px;
+}
+
+#progress {
+  width: 100%;
+  height: 4px;
+  accent-color: #c7f36b;
+  cursor: pointer;
+}
+
+#videoWrap {
+  display: none;
+  margin-top: 8px;
+}
+
+#videoWrap.show {
+  display: block;
+}
+
+#ytplayer {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: 0;
+  border-radius: 9px;
+  background: #000;
+}
+
 /* MOBILE VIEW */
+
 @media(max-width:650px) {
-  .reminders {
-    grid-template-columns: repeat(2, 1fr);
+
+  .page {
+    padding-top: 12px;
   }
 
-  .stations {
-    grid-template-columns: repeat(2, 1fr);
+  .panel {
+    padding: 11px;
+    margin: 9px 0;
+  }
+
+  .reminders {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 7px;
   }
 
   .reminder {
-    font-size: 11px;
+    min-height: 58px;
     padding: 8px;
+    font-size: 11px;
+  }
+
+  .stations {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 7px;
   }
 
   .station {
     padding: 9px;
+    min-height: 68px;
+  }
+
+  .station strong {
+    font-size: 12px;
+  }
+
+  .station small {
+    font-size: 10px;
+  }
+
+  #volume {
+    width: 48px;
   }
 }
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<header>
+  <h1 class="logo">🥦 GRN Mafia</h1>
+  <div class="kicker">FRESH PRODUCE DIVISION</div>
+  <p class="tagline">♪ Good Music. Fresh Vibes.</p>
+</header>
+
+<section class="panel">
+
+  <h2>📢 Daily Reminders</h2>
+
+  <div class="reminders">
+
+    <div class="reminder">
+      📦 Inventory एवढी का आहे?
+    </div>
+
+    <div class="reminder">
+      🚜 Visits का नाही चालू झाल्या?
+    </div>
+
+    <div class="reminder">
+      📋 Field Visit consider नाही होणार — Need RCA.
+    </div>
+
+    <div class="reminder">
+      💰 Rate update kro all!
+    </div>
+
+  </div>
+</section>
+
+<section class="panel">
+
+  <h2>🎧 Music Stations</h2>
+
+  <div class="stations" id="stations"></div>
+
+  <p class="hint">
+    Tap any station to start its featured track.
+    Playback opens in the small player below.
+  </p>
+
+</section>
+
+<footer>
+  Made with love by Sandip 💚
+</footer>
+
+</div>
+
+<!-- MUSIC PLAYER -->
+
+<div class="playerbar">
+
+  <div class="player-top">
+
+    <div class="now">
+      <strong id="trackName">Choose a music station</strong>
+      <small id="trackSub">GRN Mafia Radio</small>
+    </div>
+
+    <button class="control" id="prev">◀</button>
+
+    <button class="control main" id="play">▶</button>
+
+    <button class="control" id="next">▶|</button>
+
+    <button class="control" id="toggleVideo">▣</button>
+
+    <input
+      id="volume"
+      type="range"
+      min="0"
+      max="100"
+      value="70"
+      aria-label="Volume"
+    >
+
+  </div>
+
+  <div class="player-bottom">
+    <input
+      id="progress"
+      type="range"
+      min="0"
+      max="1000"
+      value="0"
+      aria-label="Track progress"
+    >
+  </div>
+
+  <div id="videoWrap">
+    <div id="ytplayer"></div>
+  </div>
+
+</div>
+
+<script>
+
+/* MUSIC STATIONS */
+
+const tracks = [
+
+  {
+    name:"🥬 Lettuce Beats",
+    sub:"Bollywood Lo-fi",
+    id:"9TlNMLBR5BY"
+  },
+
+  {
+    name:"🥦 Broccoli Beats",
+    sub:"Punjabi & Party",
+    id:"M7vXOK_ZKY0"
+  },
+
+  {
+    name:"🧊 Iceberg Chill",
+    sub:"Romantic Hindi",
+    id:"1KEuyuisa6Y"
+  },
+
+  {
+    name:"🫑 Bell Pepper Party",
+    sub:"Dance Hits",
+    id:"Dp6lbdoprZ0"
+  },
+
+  {
+    name:"🥬 Retro Cabbage",
+    sub:"90s & 2000s Classics",
+    id:"IhmAOZaGoTc"
+  },
+
+  {
+    name:"🚗 Road Trip",
+    sub:"Hindi & Punjabi",
+    id:"XdyGSlpecOI"
+  }
+
+];
+
+let current = -1;
+let player = null;
+let ready = false;
+
+/* CREATE STATION CARDS */
+
+const stationBox = document.getElementById("stations");
+
+tracks.forEach((track,index) => {
+
+  const button = document.createElement("button");
+
+  button.className = "station";
+  button.type = "button";
+
+  button.innerHTML = `
+    <strong>${track.name}</strong>
+    <small>${track.sub}</small>
+  `;
+
+  button.addEventListener("click", () => {
+    playTrack(index);
+  });
+
+  stationBox.appendChild(button);
+
+});
+
+/* UPDATE PLAYER DETAILS */
+
+function updateUI() {
+
+  document.getElementById("trackName").textContent =
+    current < 0
+      ? "Choose a music station"
+      : tracks[current].name;
+
+  document.getElementById("trackSub").textContent =
+    current < 0
+      ? "GRN Mafia Radio"
+      : tracks[current].sub;
+
+  document.querySelectorAll(".station").forEach((element,index) => {
+
+    element.classList.toggle("active",index === current);
+
+  });
+
+}
+
+/* PLAY SELECTED STATION */
+
+function playTrack(index) {
+
+  current = (index + tracks.length) % tracks.length;
+
+  updateUI();
+
+  if (!ready) {
+    window.pendingTrack = current;
+    return;
+  }
+
+  player.loadVideoById(tracks[current].id);
+
+  player.setVolume(
+    Number(document.getElementById("volume").value)
+  );
+
+  document.getElementById("play").textContent = "Ⅱ";
+
+}
+
+/* YOUTUBE PLAYER API */
+
+function onYouTubeIframeAPIReady() {
+
+  player = new YT.Player("ytplayer", {
+
+    height: "360",
+    width: "640",
+    videoId: "",
+
+    playerVars: {
+      playsinline: 1,
+      rel: 0,
+      modestbranding: 1
+    },
+
+    events: {
+
+      onReady: () => {
+
+        ready = true;
+
+        player.setVolume(70);
+
+        if (window.pendingTrack !== undefined) {
+          playTrack(window.pendingTrack);
+        }
+
+      },
+
+      onStateChange: event => {
+
+        document.getElementById("play").textContent =
+          event.data === YT.PlayerState.PLAYING
+            ? "Ⅱ"
+            : "▶";
+
+      }
+
+    }
+
+  });
+
+}
+
+/* PLAY / PAUSE */
+
+document.getElementById("play").addEventListener("click", () => {
+
+  if (!ready) return;
+
+  if (current < 0) {
+    playTrack(0);
+    return;
+  }
+
+  const state = player.getPlayerState();
+
+  if (state === YT.PlayerState.PLAYING) {
+    player.pauseVideo();
+  } else {
+    player.playVideo();
+  }
+
+});
+
+/* NEXT STATION */
+
+document.getElementById("next").addEventListener("click", () => {
+
+  playTrack(current < 0 ? 0 : current + 1);
+
+});
+
+/* PREVIOUS STATION */
+
+document.getElementById("prev").addEventListener("click", () => {
+
+  playTrack(current < 0 ? 0 : current - 1);
+
+});
+
+/* VOLUME */
+
+document.getElementById("volume").addEventListener("input", event => {
+
+  if (ready) {
+    player.setVolume(Number(event.target.value));
+  }
+
+});
+
+/* SHOW / HIDE VIDEO */
+
+document.getElementById("toggleVideo").addEventListener("click", () => {
+
+  document.getElementById("videoWrap").classList.toggle("show");
+
+});
+
+/* MUSIC PROGRESS BAR */
+
+document.getElementById("progress").addEventListener("input", event => {
+
+  if (ready && player.getDuration()) {
+
+    player.seekTo(
+      player.getDuration() * Number(event.target.value) / 1000,
+      true
+    );
+
+  }
+
+});
+
+/* AUTOMATIC PROGRESS UPDATE */
+
+setInterval(() => {
+
+  if (ready && player && player.getDuration && player.getDuration() > 0) {
+
+    const value =
+      player.getCurrentTime() / player.getDuration() * 1000;
+
+    if (!document.getElementById("progress").matches(":active")) {
+
+      document.getElementById("progress").value = value;
+
+    }
+
+  }
+
+},1000);
+
+/* LOAD YOUTUBE API */
+
+const api = document.createElement("script");
+
+api.src = "https://www.youtube.com/iframe_api";
+
+document.head.appendChild(api);
+
+</script>
+
+</body>
+</html>
